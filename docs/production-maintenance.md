@@ -47,3 +47,7 @@ Artist-approved exception to the no-intro rule: a localized dialog remains for a
 The artist approved the connected `/v2/entry-preview/` preview and explicitly authorized public deployment. Publish `index.html`, `single.html`, `entry.20261029.css`, and the updated sitemap. Reuse the existing logo and static cover assets. The entrance has no animation, media autoplay, or extra introduction. Desktop/tablet show the covers side by side; portrait mobile shows them vertically with both entries in the first viewport. The single's logo and footer provide links back to the entrance. Archive content, release snapshots, and canonical URLs remain unchanged.
 
 Check 1440px, 768px, and 390px layouts, the relocated single's images and music links, keyboard/touch navigation, browser Back, and legacy root archive queries. After the Pages build, verify the public entrance, single, CSS, assets, and archive connection. The earlier release sections above are historical and describe the root before this approval.
+
+## Site icon — 2026-12-14
+
+The artist selected the first `m` from the existing MOTTO wordmark for the browser icon. `scripts/build_site_icons.py` (Pillow) extracts its original silhouette from `single-assets/motto-logo.webp` and centers it on a black square. The entrance, single, and archive reference versioned 64px PNG and 180px Apple touch assets; root `favicon.ico` provides 16/32/48/64px fallback sizes. Retain the historical artwork icons and use new filenames for future icon revisions to avoid browser cache collisions.
