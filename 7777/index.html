@@ -183,13 +183,24 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;display
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,8%)}80%{transform:translate(8%,-2%)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){.film.grain{animation:none}}
 .cgrid button,.cgrid button canvas,.vs .side>canvas,.foes canvas,.rlist li canvas,.big canvas{border-radius:0!important}
+
+.race-page{width:min(100%,1580px,calc((100svh - 96px)*16/9 + 48px));max-width:none;padding:0 clamp(12px,2vw,24px) 40px}
+.race-bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343434;margin-bottom:14px;min-height:48px}
+.race-bar a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font:500 11px/1.3 var(--mono);letter-spacing:.08em}
+.race-bar a:last-child{color:#b0b0aa}.race-bar a:hover,.race-bar a:focus-visible{color:#82e2e2}.race-bar a:focus-visible{outline:1px solid currentColor;outline-offset:1px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#race-controls{scroll-margin:12px}.race-page .keys{row-gap:16px}
+@media(pointer:coarse) and (orientation:landscape){.race-page{width:min(100%,calc((100svh - 126px)*16/9 + 24px));padding-inline:12px}.race-bar{margin-bottom:4px;min-height:44px}.race-page .touch button{min-height:48px}}
+@media(max-width:600px) and (orientation:portrait){.race-page{padding-inline:8px}.race-bar{margin:0 4px 8px}.race-page .keys{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><span class="logo">motto<small>ナナナナ</small></span><span class="lab">Protocol-7 / Motto</span></header>
-<main>
-<p class="lab">MOTTO 7777 / Motto</p>
-<h1>Seven legends. Two wheels.</h1>
+<main class="race-page">
+<nav class="race-bar" aria-label="Game navigation">
+<a href="/archive.html">← 7777 ARCHIVE</a>
+<a href="#race-controls">CONTROLS ↓</a>
+</nav>
+<h1 class="sr-only">MOTTO 7777 racing game</h1>
 <div class="cab" id="cab">
  <canvas id="c"></canvas>
  <canvas id="fx"></canvas>
@@ -342,7 +353,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;display
  <button id="tR" aria-label="Steer right">▶</button>
 </div>
 
-<section>
+<section id="race-controls" tabindex="-1" aria-label="Game controls">
  <p class="lab">Controls</p>
  <div class="keys">
   <div><p class="lab">Menus</p><p>Arrow keys and <kbd>Enter</kbd>, <kbd>Esc</kbd> to go back. You can also click or tap.</p></div>
@@ -352,8 +363,13 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;display
   <div><p class="lab">Records</p><p id="best">No race finished yet.</p></div>
  </div>
 </section>
-<footer><span class="lab">MOTTO 7777 / Motto</span><span class="lab">8 tracks / 7 legends</span></footer>
+
 </main>
+<script>
+document.querySelector('.race-bar').addEventListener('keydown', function (event) {
+  event.stopPropagation();
+});
+</script>
 <script src="lib/three.min.js"></script>
 <script>
 {
